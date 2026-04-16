@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HorizonFF | Domine o Jogo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0a0a0a; color: white; scroll-behavior: smooth; }
+        .bg-cyber { background: linear-gradient(135deg, #00f2ff 0%, #0066ff 100%); }
+        .text-cyber { color: #00f2ff; }
+        .border-cyber { border-color: rgba(0, 242, 255, 0.3); }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.05); }
+        .card-plan { transition: transform 0.3s ease, border-color 0.3s ease; }
+        .card-plan:hover { transform: translateY(-10px); border-color: #00f2ff; }
+        
+        /* Notificação de Venda */
+        #sale-notification {
+            position: fixed; bottom: 20px; left: 20px;
+            background: rgba(15, 15, 15, 0.9);
+            border: 1px solid #00f2ff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: flex; align-items: center; gap: 12px;
+            z-index: 100; transform: translateX(-150%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav class="fixed w-full z-50 glass py-4 px-6 flex justify-between items-center">
+        <div class="text-2xl font-extrabold tracking-tighter uppercase italic">
+            Horizon<span class="text-cyber">FF</span>
+        </div>
+        <div class="hidden md:flex gap-8 text-sm font-semibold uppercase tracking-wider">
+            <a href="#produtos" class="hover:text-cyber transition">Produtos</a>
+            <a href="#video" class="hover:text-cyber transition">Demonstração</a>
+            <a href="#faq" class="hover:text-cyber transition">Suporte</a>
+        </div>
+        <a href="#produtos" class="bg-cyber px-6 py-2 rounded-full text-black font-bold text-sm hover:scale-105 transition">COMPRAR AGORA</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <span class="bg-blue-900/30 text-cyber border border-blue-500/30 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-6 inline-block">
+                Entrega instantânea + garantia de 30 dias
+            </span>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                Jogue Com Mais <span class="text-cyber">Precisão</span> E Confiança
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl mb-10">
+                Regedits, Xits e Paineis prontos para ativação em minutos. Escolha seu plano, receba acesso imediato e entre na partida com desempenho superior.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#produtos" class="bg-cyber text-black px-10 py-4 rounded-lg font-bold text-lg hover:shadow-[0_0_20px_rgba(0,242,255,0.4)] transition">Ver Produtos</a>
+                <a href="#video" class="bg-white/10 hover:bg-white/20 px-10 py-4 rounded-lg font-bold text-lg transition">Ver demonstração</a>
+            </div>
+            <div class="mt-12 flex justify-center items-center gap-8 opacity-50 grayscale">
+                <img src="https://logodownload.org/wp-content/uploads/2019/08/free-fire-logo-1.png" class="h-8" alt="">
+                <span class="font-bold">COMPRA 100% SEGURA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 bg-[#0d0d0d]">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8 text-center">
+            <div class="glass p-8 rounded-2xl">
+                <div class="w-12 h-12 bg-cyber/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-sync text-cyber"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Atualização constante</h3>
+                <p class="text-gray-500">Arquivos revisados diariamente para manter a estabilidade e segurança.</p>
+            </div>
+            <div class="glass p-8 rounded-2xl">
+                <div class="w-12 h-12 bg-cyber/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-bolt text-cyber"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Entrega Imediata</h3>
+                <p class="text-gray-500">Acesso enviado diretamente para seu e-mail segundos após o pagamento.</p>
+            </div>
+            <div class="glass p-8 rounded-2xl">
+                <div class="w-12 h-12 bg-cyber/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-shield-alt text-cyber"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Garantia 30 Dias</h3>
+                <p class="text-gray-500">Satisfação total ou seu dinheiro de volta. Sem perguntas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section id="video" class="py-20 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4 uppercase italic">Assista esse vídeo e tire suas dúvidas</h2>
+            <p class="text-gray-400 mb-10">Veja o HorizonFF em ação e comprove a qualidade.</p>
+            <div class="relative aspect-video rounded-3xl overflow-hidden border-2 border-white/10 shadow-2xl">
+                <img src="https://i.ytimg.com/vi/q4pEa4fQ98Y/maxresdefault.jpg" class="w-full h-full object-cover" alt="Video Preview">
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                    <button class="w-20 h-20 bg-cyber rounded-full flex items-center justify-center text-black text-3xl hover:scale-110 transition">
+                        <i class="fas fa-play"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Compatibility -->
+    <section class="py-10 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center gap-12 items-center opacity-60">
+            <span class="flex items-center gap-2 font-bold"><i class="fab fa-android text-2xl"></i> ANDROID</span>
+            <span class="flex items-center gap-2 font-bold"><i class="fab fa-apple text-2xl"></i> IOS</span>
+            <span class="flex items-center gap-2 font-bold"><i class="fas fa-desktop text-2xl"></i> EMULADOR</span>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="produtos" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-4xl font-black mb-4 uppercase">Escolha seu Plano</h2>
+            <p class="text-gray-400">O melhor custo-benefício do mercado.</p>
+        </div>
+
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+            
+            <!-- Plan 1 -->
+            <div class="glass card-plan p-8 rounded-3xl relative overflow-hidden">
+                <div class="absolute top-4 right-4 bg-red-600 text-[10px] font-black px-2 py-1 rounded">-33% OFF HOJE</div>
+                <h3 class="text-2xl font-bold mb-1">Horizon Fire</h3>
+                <p class="text-xs text-cyber font-bold mb-4">FUNCIONAL 2026</p>
+                <div class="flex items-end gap-2 mb-6">
+                    <span class="text-4xl font-black text-white">R$ 13,00</span>
+                    <span class="text-gray-500 line-through text-sm">R$ 45,00</span>
+                </div>
+                <div class="space-y-4 mb-8 text-sm">
+                    <div class="flex justify-between"><span>AIMFOV</span><span class="text-cyber">45%</span></div>
+                    <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden"><div class="bg-cyber h-full w-[45%]"></div></div>
+                    <div class="flex justify-between"><span>AIMBOT</span><span class="text-cyber">40%</span></div>
+                    <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden"><div class="bg-cyber h-full w-[40%]"></div></div>
+                </div>
+                <ul class="text-xs text-gray-400 space-y-2 mb-8">
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Anti-ban Básico</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Entrega via E-mail</li>
+                </ul>
+                <button class="w-full bg-cyber py-4 rounded-xl text-black font-black uppercase tracking-tighter hover:scale-95 transition">QUERO COMPRAR AGORA</button>
+            </div>
+
+            <!-- Plan 2 (Destaque) -->
+            <div class="glass card-plan p-8 rounded-3xl relative overflow-hidden border-cyber border-2 scale-105">
+                <div class="absolute top-0 left-0 w-full bg-cyber text-black text-[10px] font-black py-1">MAIS VENDIDO</div>
+                <h3 class="text-2xl font-bold mb-1">Horizon Alfa</h3>
+                <p class="text-xs text-cyber font-bold mb-4">FUNCIONAL 2026</p>
+                <div class="flex items-end gap-2 mb-6">
+                    <span class="text-4xl font-black text-white">R$ 35,00</span>
+                    <span class="text-gray-500 line-through text-sm">R$ 75,00</span>
+                </div>
+                <div class="space-y-4 mb-8 text-sm">
+                    <div class="flex justify-between"><span>AIMFOV</span><span class="text-cyber">65%</span></div>
+                    <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden"><div class="bg-cyber h-full w-[65%]"></div></div>
+                    <div class="flex justify-between"><span>AIMBOT</span><span class="text-cyber">60%</span></div>
+                    <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden"><div class="bg-cyber h-full w-[60%]"></div></div>
+                </div>
+                <ul class="text-xs text-gray-400 space-y-2 mb-8">
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Anti-blacklist Ativo</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Suporte Prioritário</li>
+                </ul>
+                <button class="w-full bg-cyber py-4 rounded-xl text-black font-black uppercase tracking-tighter hover:scale-95 transition">QUERO COMPRAR AGORA</button>
+            </div>
+
+            <!-- Plan 3 -->
+            <div class="glass card-plan p-8 rounded-3xl relative overflow-hidden">
+                <h3 class="text-2xl font-bold mb-1">Horizon Extreme</h3>
+                <p class="text-xs text-cyber font-bold mb-4">FUNCIONAL 2026</p>
+                <div class="flex items-end gap-2 mb-6">
+                    <span class="text-4xl font-black text-white">R$ 67,00</span>
+                    <span class="text-gray-500 line-through text-sm">R$ 150,00</span>
+                </div>
+                <div class="space-y-4 mb-8 text-sm">
+                    <div class="flex justify-between"><span>AIMFOV</span><span class="text-cyber">95%</span></div>
+                    <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden"><div class="bg-cyber h-full w-[95%]"></div></div>
+                    <div class="flex justify-between"><span>AIMBOT</span><span class="text-cyber">93%</span></div>
+                    <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden"><div class="bg-cyber h-full w-[93%]"></div></div>
+                </div>
+                <ul class="text-xs text-gray-400 space-y-2 mb-8">
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Full Bypass Kernel</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Acesso Vitalício</li>
+                </ul>
+                <button class="w-full bg-white/10 py-4 rounded-xl text-white font-black uppercase tracking-tighter hover:bg-white/20 transition">QUERO COMPRAR AGORA</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 px-6 bg-[#0d0d0d]">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center uppercase tracking-tighter">Perguntas Frequentes</h2>
+            <div class="space-y-4">
+                <details class="glass p-6 rounded-xl cursor-pointer group">
+                    <summary class="font-bold flex justify-between items-center list-none">
+                        Como recebo o acesso após a compra?
+                        <i class="fas fa-plus text-cyber group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-gray-500 mt-4 text-sm leading-relaxed">A liberação é automática após confirmação do pagamento. Você recebe os dados e instruções no e-mail cadastrado no ato da compra em até 30 segundos.</p>
+                </details>
+                <details class="glass p-6 rounded-xl cursor-pointer group">
+                    <summary class="font-bold flex justify-between items-center list-none">
+                        Em quanto tempo consigo configurar?
+                        <i class="fas fa-plus text-cyber group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-gray-500 mt-4 text-sm leading-relaxed">Nosso instalador é "One-Click". Em menos de 2 minutos você já estará pronto para jogar sua primeira partida com o HorizonFF.</p>
+                </details>
+                <details class="glass p-6 rounded-xl cursor-pointer group">
+                    <summary class="font-bold flex justify-between items-center list-none">
+                        Existe garantia?
+                        <i class="fas fa-plus text-cyber group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-gray-500 mt-4 text-sm leading-relaxed">Sim! Oferecemos garantia incondicional de 30 dias. Se não estiver satisfeito, devolvemos 100% do seu dinheiro.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 text-center border-t border-white/5">
+        <div class="text-3xl font-extrabold italic mb-6">HORIZON<span class="text-cyber">FF</span></div>
+        <p class="text-gray-600 text-sm max-w-xl mx-auto mb-8 uppercase tracking-widest font-semibold">
+            Fornecemos ferramentas de alta performance com entrega imediata, garantia e suporte para sua melhor experiência.
+        </p>
+        <img src="https://images.vexels.com/media/users/3/142814/isolated/preview/13926839aa669f5383501a3559f0f9b6-cartao-de-credito-visa-e-mastercard.png" class="h-8 mx-auto opacity-30 grayscale" alt="Pagamentos">
+    </footer>
+
+    <!-- Notificação de Venda Fake -->
+    <div id="sale-notification">
+        <div class="w-10 h-10 bg-cyber rounded-full flex items-center justify-center text-black font-bold">
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+        <div>
+            <p class="text-[10px] text-gray-500 uppercase font-bold">Venda Confirmada!</p>
+            <p class="text-xs font-bold text-white"><span id="buyer-name">Enzo</span> acabou de adquirir o Horizon Alfa</p>
+            <p class="text-[10px] text-cyber">Há 2 minutos</p>
+        </div>
+    </div>
+
+    <script>
+        // Lógica da Notificação
+        const notification = document.getElementById('sale-notification');
+        const buyerName = document.getElementById('buyer-name');
+        const names = ['Gabriel', 'Lucas', 'Rafael', 'Matheus', 'Felipe', 'João', 'Gustavo', 'Higor'];
+
+        function showNotification() {
+            buyerName.innerText = names[Math.floor(Math.random() * names.length)];
+            notification.style.transform = 'translateX(0)';
+            setTimeout(() => {
+                notification.style.transform = 'translateX(-150%)';
+            }, 5000);
+        }
+
+        setInterval(showNotification, 15000); // Mostra a cada 15 segundos
+        setTimeout(showNotification, 3000); // Mostra a primeira após 3 segundos
+    </script>
+</body>
+</html>
